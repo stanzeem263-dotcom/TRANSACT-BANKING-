@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transact Banking Behaviour Analytics and Insights</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <div class="brand-icon">TB</div>
+          <div>
+            <p class="sidebar-label">Banking Insights</p>
+            <strong>Control Center</strong>
+          </div>
+        </div>
+
+        <nav class="side-nav">
+          <button class="nav-chip active" data-view="overview" type="button">Overview</button>
+          <button class="nav-chip" data-view="transactions" type="button">Transactions</button>
+          <button class="nav-chip" data-view="locations" type="button">Locations</button>
+          <button class="nav-chip" data-view="customers" type="button">Customers</button>
+          <button class="nav-chip" data-view="forecast" type="button">Forecast</button>
+        </nav>
+
+        <div class="side-panel">
+          <p class="sidebar-label">Quick Actions</p>
+          <button id="themeToggle" class="theme-toggle" type="button">Switch to Dark Mode</button>
+          <button id="resetFilters" class="theme-toggle secondary" type="button">Reset Filters</button>
+        </div>
+
+        <div class="side-panel">
+          <p class="sidebar-label">Theme Status</p>
+          <div class="mini-stat">
+            <span>Dataset</span>
+            <strong id="datasetSize">0 rows</strong>
+          </div>
+          <div class="mini-stat">
+            <span>Theme</span>
+            <strong id="themeLabel">Light</strong>
+          </div>
+          <div class="mini-stat">
+            <span>Current View</span>
+            <strong id="currentViewLabel">Overview</strong>
+          </div>
+        </div>
+      </aside>
+
+      <div class="main-shell">
+        <header class="hero">
+          <div class="hero-title-wrap">
+            <p class="eyebrow">Interactive Banking Intelligence</p>
+            <h1>TRANSACT BANKING BEHAVIOUR ANALYTICS AND INSIGHTS</h1>
+            <p class="hero-copy">
+              Responsive banking analytics application with advanced visuals, drill-down analysis, theme switching, map interaction, forecasting, and connected filters.
+            </p>
+          </div>
+        </header>
+
+        <section class="toolbar">
+          <div class="slicer">
+            <label for="dateFrom">Date From</label>
+            <input id="dateFrom" type="date" />
+          </div>
+          <div class="slicer">
+            <label for="dateTo">Date To</label>
+            <input id="dateTo" type="date" />
+          </div>
+          <div class="slicer">
+            <label for="categoryFilter">Category</label>
+            <select id="categoryFilter"></select>
+          </div>
+          <div class="slicer">
+            <label for="locationFilter">Region / Location</label>
+            <select id="locationFilter"></select>
+          </div>
+          <div class="slicer">
+            <label for="customerFilter">Customer</label>
+            <select id="customerFilter"></select>
+          </div>
+          <div class="slicer">
+            <label for="transactionTypeFilter">Transaction Type</label>
+            <select id="transactionTypeFilter"></select>
+          </div>
+          <div class="slicer span-2-toolbar">
+            <label>Amount Range</label>
+            <div class="range-wrap">
+              <input id="amountMin" type="range" />
+              <input id="amountMax" type="range" />
+            </div>
+            <div class="range-values">
+              <span id="amountMinValue">₹0</span>
+              <span id="amountMaxValue">₹0</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="activeFilters" class="active-filters"></section>
+        <section id="cards" class="cards-grid"></section>
+
+        <main class="dashboard-grid">
+          <section class="panel span-2" data-section="overview transactions forecast">
+            <div class="panel-top">
+              <div>
+                <h2>Trend and Forecast</h2>
+                <p id="timelineSubtitle">Monthly view with forecast extension</p>
+              </div>
+              <button id="timelineBack" class="ghost-btn hidden" type="button">Back to Month</button>
+            </div>
+            <div id="timelineChart" class="chart-area timeline-chart"></div>
+            <div class="legend-row">
+              <span><i class="legend-dot green"></i>Debit</span>
+              <span><i class="legend-dot navy"></i>Credit</span>
+              <span><i class="legend-dot gold"></i>Forecast</span>
+            </div>
+          </section>
+
+          <section class="panel" data-section="overview customers forecast">
+            <div class="panel-top">
+              <div>
+                <h2>Gauge and Health</h2>
+                <p>Portfolio health and balance intensity</p>
+              </div>
+            </div>
+            <div id="gaugeChart" class="chart-area gauge-chart"></div>
+          </section>
+
+          <section class="panel" data-section="overview locations">
+            <div class="panel-top">
+              <div>
+                <h2>Location Bubble Map</h2>
+                <p>Interactive zoom, tooltips, and region filtering</p>
+              </div>
+              <div class="map-controls">
+                <button id="zoomOut" class="tiny-btn" type="button">-</button>
+                <button id="zoomReset" class="tiny-btn" type="button">Reset</button>
+                <button id="zoomIn" class="tiny-btn" type="button">+</button>
+              </div>
+            </div>
+            <div id="mapChart" class="chart-area map-chart"></div>
+          </section>
+
+          <section class="panel" data-section="overview transactions customers">
+            <div class="panel-top">
+              <div>
+                <h2>Channel Mix</h2>
+                <p>Interactive donut and legend-based filtering</p>
+              </div>
+            </div>
+            <div id="channelChart" class="chart-area donut-chart"></div>
+          </section>
+
+          <section class="panel" data-section="overview transactions forecast">
+            <div class="panel-top">
+              <div>
+                <h2>Area and Volume Trend</h2>
+                <p>Monthly cumulative intensity</p>
+              </div>
+            </div>
+            <div id="areaChart" class="chart-area svg-chart"></div>
+          </section>
+
+          <section class="panel" data-section="overview locations">
+            <div class="panel-top">
+              <div>
+                <h2>Location Treemap</h2>
+                <p>Top locations by transaction count</p>
+              </div>
+            </div>
+            <div id="treemapChart" class="chart-area treemap-chart"></div>
+          </section>
+
+          <section class="panel" data-section="overview locations transactions">
+            <div class="panel-top">
+              <div>
+                <h2>Monthly Heatmap</h2>
+                <p>Channel intensity by month</p>
+              </div>
+            </div>
+            <div id="heatmapChart" class="chart-area heatmap-chart"></div>
+          </section>
+
+          <section class="panel" data-section="overview transactions customers">
+            <div class="panel-top">
+              <div>
+                <h2>Customer Journey Funnel</h2>
+                <p>Behavior progression analysis</p>
+              </div>
+            </div>
+            <div id="funnelChart" class="chart-area funnel-chart"></div>
+          </section>
+
+          <section class="panel" data-section="overview transactions forecast">
+            <div class="panel-top">
+              <div>
+                <h2>Monthly Waterfall</h2>
+                <p>Net transaction movement by month</p>
+              </div>
+            </div>
+            <div id="waterfallChart" class="chart-area waterfall-chart"></div>
+          </section>
+
+          <section class="panel" data-section="overview customers">
+            <div class="panel-top">
+              <div>
+                <h2>Channel Radar</h2>
+                <p>Multi-metric comparison</p>
+              </div>
+            </div>
+            <div id="radarChart" class="chart-area radar-chart"></div>
+          </section>
+
+          <section class="panel" data-section="overview locations">
+            <div class="panel-top">
+              <div>
+                <h2>Top Locations</h2>
+                <p>Cross-filter enabled ranking</p>
+              </div>
+            </div>
+            <div id="locationChart" class="chart-area list-chart"></div>
+          </section>
+
+          <section class="panel" data-section="overview customers">
+            <div class="panel-top">
+              <div>
+                <h2>Occupation Analysis</h2>
+                <p>Category bars with tooltip details</p>
+              </div>
+            </div>
+            <div id="occupationChart" class="chart-area list-chart"></div>
+          </section>
+
+          <section class="panel" data-section="overview customers">
+            <div class="panel-top">
+              <div>
+                <h2>Age Group Distribution</h2>
+                <p>Click an age band to filter all visuals</p>
+              </div>
+            </div>
+            <div id="ageChart" class="chart-area list-chart"></div>
+          </section>
+
+          <section class="panel" data-section="overview transactions">
+            <div class="panel-top">
+              <div>
+                <h2>Transaction Type vs Amount</h2>
+                <p>KPI-supporting category comparison</p>
+              </div>
+            </div>
+            <div id="typeChart" class="chart-area list-chart"></div>
+          </section>
+
+          <section class="panel span-2" data-section="overview transactions locations customers forecast">
+            <div class="panel-top">
+              <div>
+                <h2>Advanced Data Table</h2>
+                <p>Sortable, filtered transaction detail view</p>
+              </div>
+              <div class="table-tools">
+                <button id="sortAmount" class="tiny-btn" type="button">Sort by Amount</button>
+                <button id="sortDate" class="tiny-btn" type="button">Sort by Date</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Transaction ID</th>
+                    <th>Account ID</th>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Category</th>
+                    <th>Location</th>
+                    <th>Amount</th>
+                    <th>Balance</th>
+                    <th>Occupation</th>
+                  </tr>
+                </thead>
+                <tbody id="detailsTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div id="tooltip" class="tooltip hidden"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
